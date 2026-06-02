@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oso de Peluche Interactivo</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#ffe4c4;
+    font-family:Arial,sans-serif;
+}
+
+#mensaje{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.oso{
+    position:relative;
+    width:300px;
+    height:450px;
+}
+
+/* Cabeza */
+.cabeza{
+    position:absolute;
+    width:170px;
+    height:170px;
+    background:#8b5a2b;
+    border-radius:50%;
+    left:65px;
+    top:0;
+}
+
+.oreja{
+    width:60px;
+    height:60px;
+    background:#8b5a2b;
+    border-radius:50%;
+    position:absolute;
+}
+
+.oreja-izq{
+    left:20px;
+    top:-15px;
+}
+
+.oreja-der{
+    right:20px;
+    top:-15px;
+}
+
+.ojo{
+    width:16px;
+    height:16px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:60px;
+    transition:0.2s;
+}
+
+.ojo-izq{ left:45px; }
+.ojo-der{ right:45px; }
+
+.nariz{
+    width:28px;
+    height:20px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:85px;
+    left:71px;
+}
+
+.boca{
+    width:40px;
+    height:20px;
+    border-bottom:4px solid black;
+    border-radius:0 0 40px 40px;
+    position:absolute;
+    top:110px;
+    left:65px;
+}
+
+/* Cuerpo */
+.cuerpo{
+    position:absolute;
+    width:170px;
+    height:180px;
+    background:#8b5a2b;
+    border-radius:45%;
+    top:140px;
+    left:65px;
+}
+
+/* Barriga */
+.barriga{
+    position:absolute;
+    width:90px;
+    height:110px;
+    background:#d8b08c;
+    border-radius:50%;
+    top:30px;
+    left:40px;
+}
+
+/* Brazos */
+.brazo{
+    position:absolute;
+    width:90px;
+    height:25px;
+    background:#8b5a2b;
+    border-radius:20px;
+    top:190px;
+    transition:0.4s;
+}
+
+.brazo-izq{
+    left:10px;
+    transform-origin:right center;
+    transform:rotate(25deg);
+}
+
+.brazo-der{
+    right:10px;
+    transform-origin:left center;
+    transform:rotate(-25deg);
+}
+
+/* Piernas */
+.pierna{
+    position:absolute;
+    width:50px;
+    height:90px;
+    background:#8b5a2b;
+    border-radius:30px;
+    top:300px;
+}
+
+.pierna-izq{
+    left:90px;
+}
+
+.pierna-der{
+    right:90px;
+}
+</style>
+</head>
+<body>
+
+<div id="mensaje">¡Hola! Soy un oso de peluche 🧸</div>
+
+<div class="oso" onclick="saludar()">
+
+    <div class="cabeza">
+
+        <div class="oreja oreja-izq"></div>
+        <div class="oreja oreja-der"></div>
+
+        <div class="ojo ojo-izq" id="ojo1"></div>
+        <div class="ojo ojo-der" id="ojo2"></div>
+
+        <div class="nariz"></div>
+        <div class="boca"></div>
+
+    </div>
+
+    <div class="brazo brazo-izq" id="brazoIzq"></div>
+    <div class="brazo brazo-der" id="brazoDer"></div>
+
+    <div class="cuerpo">
+        <div class="barriga"></div>
+    </div>
+
+    <div class="pierna pierna-izq"></div>
+    <div class="pierna pierna-der"></div>
+
+</div>
+
+<script>
+
+// Mensajes al hacer clic
+let contador = 0;
+
+function saludar(){
+
+    const mensajes = [
+        "¡Hola Joshua! 🧸",
+        "¡Qué gusto verte! 😊",
+        "¡Dame otro clic! 🎉",
+        "¿Cómo estás hoy? ❤️",
+        "¡Eres genial! ⭐"
+    ];
+
+    document.getElementById("mensaje").innerText =
+        mensajes[contador % mensajes.length];
+
+    contador++;
+}
+
+// Parpadeo automático
+setInterval(() => {
+
+    document.getElementById("ojo1").style.height = "2px";
+    document.getElementById("ojo2").style.height = "2px";
+
+    setTimeout(() => {
+        document.getElementById("ojo1").style.height = "16px";
+        document.getElementById("ojo2").style.height = "16px";
+    }, 180);
+
+}, 3000);
+
+// Movimiento de brazos
+document.addEventListener("keydown", function(e){
+
+    const tecla = e.key.toLowerCase();
+
+    if(tecla === "a"){
+        document.getElementById("brazoIzq").style.transform =
+        "rotate(-70deg)";
+    }
+
+    if(tecla === "b"){
+        document.getElementById("brazoDer").style.transform =
+        "rotate(70deg)";
+    }
+
+    if(tecla === "x"){
+        document.getElementById("brazoIzq").style.transform =
+        "rotate(25deg)";
+
+        document.getElementById("brazoDer").style.transform =
+        "rotate(-25deg)";
+    }
+
+});
+</script>
+
+</body>
+</html>
